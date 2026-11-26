@@ -53,7 +53,6 @@ alias gb='git branch'
 alias gc='git commit -v'
 alias gca='git commit -v -a'
 alias gco='git checkout'
-alias gcm='git checkout master'
 alias gdt='git difftool'
 # Git diff syntax
 alias gds='git difftool --tool=difftastic'
@@ -81,10 +80,6 @@ function git-changed() {
   git diff $(git-rev "${1:-1 day ago}")
 }
 
-# Commit staged changes and quote all args as message
-function gcm() {
-  git commit -v -m "$*"
-}
 
 function git-current-branch() {
   git symbolic-ref HEAD 2> /dev/null | sed -e 's/refs\/heads\///'
@@ -137,13 +132,17 @@ alias psu='ps auxw'
 
 # Create me a temporary directory to play in
 tempd () {
-  cd "$(mktemp -d)"
-  chmod -R 0700 .
-  if [[ $# -eq 1 ]]; then
-    mkdir -p "$1"
-    cd "$1"
-    chmod -R 0700 .
+  if (( $# > 1 )) || [[ $1 == /* || /${1}/ == */../* ]]; then
+    print -u2 'usage: tempd [relative subdirectory without .. components]'
+    return 1
   fi
+  local dir
+  dir=$(mktemp -d) || return 1
+  if [[ -n $1 ]]; then
+    dir="$dir/$1"
+    mkdir -p -- "$dir" || return 1
+  fi
+  builtin cd -- "$dir"
 }
 
 function extract() {
