@@ -98,6 +98,7 @@ Check the status of services via `brew services list`.
   - Set shortcut for quick entry to `cmd-opt-space`
   - Set shortcut for quick entry with autofill to `⌃⌥⇧⌘space`.
   - Enable notifications but no badges
+  - [Add MCP server](https://culturedcode.com/things/support/articles/8842121/)
 - DayOne
   - Setup sync
   - No auto title
